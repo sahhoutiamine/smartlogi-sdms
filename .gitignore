@@ -1,5 +1,59 @@
-.env
-.venv/
+# Python
 __pycache__/
 *.py[cod]
+*.pyd
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and editors
+.vscode/
+.idea/
+
+# Testing and coverage
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Code quality
+.ruff_cache/
+.mypy_cache/
+
+# Logs
+logs/
+*.log
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+
+# Uploaded files
+uploads/
+media/
+
+# AI model weights
+models/
+!app/**/models/
+*.safetensors
+*.gguf
+*.ckpt
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
