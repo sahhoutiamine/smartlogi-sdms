@@ -2,6 +2,9 @@ from datetime import datetime
 
 from pydantic import EmailStr
 
+from typing import Literal
+from app.shared.pagination import SearchParams
+
 from app.shared.validators import (
     AppSchema,
     ResponseSchema,
@@ -38,3 +41,17 @@ class LivreurResponse(LivreurBase, ResponseSchema):
     id: int
     created_at: datetime
     updated_at: datetime
+    
+    
+class LivreurFilters(SearchParams):
+
+    zone_id: PositiveId | None = None
+
+    disponible: bool | None = None
+
+    sort_by: Literal[
+        "id",
+        "nom",
+        "prenom",
+        "created_at"
+    ] = "created_at"
