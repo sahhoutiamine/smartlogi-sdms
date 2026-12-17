@@ -2,6 +2,11 @@ from datetime import datetime
 
 from pydantic import Field
 
+from datetime import date
+from typing import Literal
+from pydantic import model_validator
+
+from app.shared.pagination import SearchParams
 from app.modules.colis.enums import StatutColis
 
 from app.shared.validators import (
@@ -73,3 +78,49 @@ class ColisResponse(ColisBase, ResponseSchema):
     date_collecte: datetime | None
     date_livraison: datetime | None
     updated_at: datetime
+    
+class ProofUploadResponse(AppSchema):
+    filename: str
+    preuve_livraison: str
+    size: int
+    
+    
+    
+class ColisFilters(SearchParams):
+
+    statut: StatutColis | None = None
+
+    zone_id: PositiveId | None = None
+
+    livreur_id: PositiveId | None = None
+
+    client_expediteur_id: PositiveId | None = None
+
+    destinataire_id: PositiveId | None = None
+
+    date_debut: date | None = None
+
+    date_fin: date | None = None
+
+    sort_by: Literal[
+        "id",
+        "numero_suivi",
+        "date_creation",
+        "date_livraison",
+        "poids",
+        "prix_livraison"
+    ] = "date_creation"
+
+    @model_validator(mode="after")
+    def validate_dates(self):
+
+        if (
+            self.date_debut is not None
+            and self.date_fin is not None
+            and self.date_debut > self.date_fin
+        ):
+            raise ValueError(
+                "date_debut must be before or equal to date_fin"
+            )
+
+        return self
