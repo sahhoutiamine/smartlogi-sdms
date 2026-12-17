@@ -1,5 +1,6 @@
 from datetime import datetime
-
+from typing import Literal
+from app.shared.pagination import SearchParams
 from pydantic import EmailStr
 
 from app.shared.validators import (
@@ -41,3 +42,16 @@ class ClientExpediteurResponse(
     id: int
     created_at: datetime
     updated_at: datetime
+    
+    
+class ClientExpediteurFilters(SearchParams):
+
+    ville: Name | None = None
+
+    sort_by: Literal[
+        "id",
+        "nom",
+        "prenom",
+        "ville",
+        "created_at"
+    ] = "created_at"
