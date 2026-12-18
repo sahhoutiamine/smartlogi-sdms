@@ -27,3 +27,31 @@ class BusinessRuleException(AppException):
 
     def __init__(self, message: str):
         super().__init__(message, 422)
+        
+    
+
+class LLMUnavailableException(AppException):
+
+    def __init__(self):
+        super().__init__("LLM service is unavailable", 503)
+
+
+class LLMTimeoutException(AppException):
+
+    def __init__(self):
+        super().__init__("LLM service request timed out", 504)
+
+
+class LLMResponseException(AppException):
+
+    def __init__(self):
+        super().__init__("Invalid response from LLM service", 502)
+
+
+class LLMInputException(AppException):
+
+    def __init__(self):
+        super().__init__(
+            "The model rejected the request. Try a shorter message or history.",
+            422
+        )
