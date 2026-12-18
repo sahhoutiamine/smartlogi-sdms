@@ -1,5 +1,29 @@
 services:
 
+  vllm:
+    image: vllm/vllm-openai-cpu:latest-x86_64
+    container_name: smartlogi-vllm
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - ../smart-support-ai/models/final:/model:ro
+    shm_size: "1gb"
+    command:
+      - /model
+      - --served-model-name
+      - support-llm
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "1024"
+      - --max-num-seqs
+      - "1"
+      - --kv-cache-memory-bytes
+      - "134217728"
+      - --enforce-eager
+    networks:
+      - smartlogi-network
+
   api:
     build: .
     container_name: smartlogi-api
