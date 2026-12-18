@@ -9,8 +9,18 @@ from app.core.database import get_db
 from app.core.exception_handlers import register_exception_handlers
 from app.api import api_router
 
+
+from app.core.logging import setup_logging
+
+from app.core.middleware import log_requests
+
+from app.core.exception_handlers import (
+    unexpected_exception_handler
+)
+
 import app.core.models
 
+setup_logging()
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -23,6 +33,12 @@ app = FastAPI(
     debug=settings.DEBUG
 )
 
+app.middleware("http")(log_requests)
+
+app.add_exception_handler(
+    Exception,
+    unexpected_exception_handler
+)
 
 register_exception_handlers(app)
 
