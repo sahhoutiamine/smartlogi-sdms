@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Query, Response, status
 
 from app.core.dependencies import DBSession
@@ -6,14 +8,12 @@ from app.modules.destinataire.service import DestinataireService
 from app.modules.destinataire.schemas import (
     DestinataireCreate,
     DestinataireUpdate,
-    DestinataireResponse
+    DestinataireResponse,
+    DestinataireFilters
 )
-
-from typing import Annotated
 
 from app.shared.pagination import PaginatedResponse
 
-from app.modules.destinataire.schemas import DestinataireFilters
 
 router = APIRouter(
     prefix="/destinataires",
@@ -31,16 +31,6 @@ def create_destinataire(data: DestinataireCreate, db: DBSession):
     return DestinataireService(db).create(data)
 
 
-@router.get("", response_model=list[DestinataireResponse])
-def get_destinataires(
-    db: DBSession,
-    skip: int = Query(default=0, ge=0),
-    limit: int = Query(default=100, ge=1, le=100)
-):
-
-    return DestinataireService(db).get_all(skip, limit)
-
-
 @router.get(
     "",
     response_model=PaginatedResponse[DestinataireResponse]
@@ -51,6 +41,7 @@ def get_destinataires(
 ):
 
     return DestinataireService(db).get_paginated(params)
+
 
 @router.patch(
     "/{destinataire_id}",
